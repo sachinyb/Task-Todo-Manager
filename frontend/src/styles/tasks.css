@@ -1,0 +1,397 @@
+:root {
+  --bg-gradient-start: #020617;
+  --bg-gradient-mid: #1e293b;
+  --bg-gradient-end: #4c1d95;
+  --card-bg: rgba(15, 23, 42, 0.9);
+  --card-border: rgba(148, 163, 184, 0.3);
+  --accent: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.35);
+  --accent-strong: #4f46e5;
+  --success: #22c55e;
+  --text-primary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --error: #f97373;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.65);
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  color: var(--text-primary);
+  background: radial-gradient(circle at top left, #1e293b, #020617 40%, #020617 60%, #111827 80%, #4c1d95 100%);
+  min-height: 100vh;
+}
+
+.app-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.gradient-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(129, 140, 248, 0.2), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.14), transparent 55%),
+    linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+  z-index: -1;
+}
+
+.tasks-container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tasks-header {
+  text-align: left;
+  padding: 8px 4px 4px;
+}
+
+.title {
+  font-size: clamp(2.1rem, 3vw, 2.6rem);
+  letter-spacing: 0.03em;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.6), rgba(236, 72, 153, 0.45));
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+}
+
+.card:hover::before {
+  opacity: 0.6;
+}
+
+.add-task-card {
+  display: flex;
+  align-items: center;
+}
+
+.tasks-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tasks-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tasks-list-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.tasks-count {
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: rgba(129, 140, 248, 0.12);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+}
+
+.info-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.error-text {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.95rem;
+}
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* Form and Inputs */
+
+.add-task-form {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.input-group {
+  position: relative;
+  flex: 1 1 220px;
+}
+
+.text-input {
+  width: 100%;
+  padding: 14px 14px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.text-input::placeholder {
+  color: transparent;
+}
+
+.text-input:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 1px var(--accent-soft), 0 18px 45px rgba(15, 23, 42, 0.75);
+  background: rgba(15, 23, 42, 0.98);
+  transform: translateY(-1px);
+}
+
+.floating-label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: transform var(--transition-normal), font-size var(--transition-normal), color var(--transition-normal), top var(--transition-normal);
+}
+
+.text-input:focus + .floating-label,
+.text-input:not(:placeholder-shown) + .floating-label {
+  top: 6px;
+  transform: translateY(0);
+  font-size: 0.74rem;
+  color: var(--accent);
+}
+
+.input-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.32), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.text-input:focus ~ .input-glow {
+  opacity: 1;
+}
+
+/* Buttons */
+
+.primary-button,
+.secondary-button {
+  position: relative;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.45);
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(79, 70, 229, 0.6);
+}
+
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.primary-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.secondary-button {
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-primary);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding-inline: 16px;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: rgba(30, 64, 175, 0.6);
+  border-color: rgba(129, 140, 248, 0.9);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.secondary-button.completed {
+  background: rgba(22, 163, 74, 0.16);
+  border-color: rgba(22, 163, 74, 0.65);
+  color: var(--success);
+}
+
+.secondary-button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+/* Task cards */
+
+.task-card {
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.18), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(147, 51, 234, 0.18), transparent 55%),
+    rgba(15, 23, 42, 0.92);
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 14px 14px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.85);
+  transform-origin: center;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal), background var(--transition-normal);
+}
+
+.task-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.95);
+}
+
+.task-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.task-title {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.task-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.task-actions {
+  flex-shrink: 0;
+}
+
+.task-completed {
+  border-color: rgba(34, 197, 94, 0.7);
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(15, 23, 42, 0.95));
+  opacity: 0.88;
+}
+
+.task-completed .task-title {
+  text-decoration: line-through;
+  color: rgba(209, 250, 229, 0.9);
+}
+
+.task-completed .task-meta {
+  color: rgba(187, 247, 208, 0.7);
+}
+
+/* Animations */
+
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.task-card.fade-in {
+  animation-duration: 0.45s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .app-root {
+    padding: 18px 12px;
+  }
+
+  .card {
+    padding: 16px 16px 18px;
+  }
+
+  .add-task-form {
+    flex-direction: column;
+  }
+
+  .task-card {
+    align-items: flex-start;
+  }
+
+  .task-actions {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.8rem;
+  }
+}
